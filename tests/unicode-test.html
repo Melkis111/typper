@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>typper key test</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #111; color: #eee; font: 22px Consolas, monospace; padding: 20px; box-sizing: border-box; }
+  #t { width: 100%; height: 110px; box-sizing: border-box; font: 30px Consolas, monospace;
+       background: #222; color: #fff; border: 2px solid #555; padding: 8px; }
+  #log { margin-top: 18px; white-space: pre-wrap; word-break: break-word; color: #8f8; }
+</style>
+</head>
+<body>
+<textarea id="t" autofocus spellcheck="false" placeholder="type here"></textarea>
+<div id="log">waiting…</div>
+<script>
+  var t = document.getElementById('t');
+  var log = document.getElementById('log');
+  var downs = 0;
+  var last = [];
+  function render() {
+    log.textContent = 'keydowns: ' + downs +
+      '\nlast: ' + last.join(' | ') +
+      '\nvalue: "' + t.value + '"';
+    document.title = 'typper D' + downs + ' V' + t.value;
+  }
+  document.addEventListener('keydown', function (e) {
+    downs++;
+    last.push(e.key + '[' + (e.code || '-') + ']');
+    if (last.length > 25) last.shift();
+    render();
+  });
+  t.addEventListener('input', render);
+  t.focus();
+</script>
+</body>
+</html>

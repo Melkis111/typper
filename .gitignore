@@ -1,0 +1,9 @@
+# .NET build outputs
+bin/
+obj/
+dist/
+
+# Logs and local IDE state
+*.log
+.vs/
+.vscode/
